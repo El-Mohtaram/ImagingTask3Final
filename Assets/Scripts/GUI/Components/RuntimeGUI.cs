@@ -37,6 +37,12 @@ namespace UnityVolumeRendering
                 EditVolumeGUI.ShowWindow(GameObject.FindObjectOfType<VolumeRenderedObject>());
             }
 
+            // Show button for creating a slicing plane if not present
+            if (GameObject.FindObjectOfType<SlicingPlane>() == null && GUILayout.Button("Create slicing plane"))
+            {
+                // Attach the slicing plane to the selected data object—change as needed for your class name!
+                GameObject.FindObjectOfType<VolumeRenderedObject>().CreateSlicingPlane();
+            }
             // Show button for opening the slicing plane editor (for changing the orientation and position)
             if (GameObject.FindObjectOfType<SlicingPlane>() != null && GUILayout.Button("Edit slicing plane"))
             {

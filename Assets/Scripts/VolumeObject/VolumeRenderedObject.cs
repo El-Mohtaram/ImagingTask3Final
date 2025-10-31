@@ -115,6 +115,20 @@ namespace UnityVolumeRendering
             this.overlayType = overlayType;
             this.UpdateMaterialProperties();
         }
+        private float isosurfaceOpacity = 1.0f;   // start fully opaque
+
+        public void SetOpacity(float value)
+        {
+            isosurfaceOpacity = Mathf.Clamp01(value);
+            foreach (var renderer in GetComponentsInChildren<MeshRenderer>())
+                renderer.material.SetFloat("_IsosurfaceAlpha", isosurfaceOpacity);
+        }
+
+
+        public float GetOpacity()
+        {
+            return isosurfaceOpacity;
+        }
 
         public TransferFunction GetSecondaryTransferFunction()
         {

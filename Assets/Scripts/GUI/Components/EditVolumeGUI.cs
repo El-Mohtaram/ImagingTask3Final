@@ -78,6 +78,12 @@ namespace UnityVolumeRendering
                 rotation.z = GUILayout.HorizontalSlider(rotation.z, 0.0f, 360.0f);
                 targetObject.transform.rotation = Quaternion.Euler(rotation);
 
+                GUILayout.Label("Surface Opacity");
+                float opacity = targetObject.GetOpacity();       // You must add GetOpacity/SetOpacity in your model class
+                opacity = GUILayout.HorizontalSlider(opacity, 0.0f, 1.0f);
+                targetObject.SetOpacity(opacity);
+
+
                 // Edit transfer function
                 if(GUILayout.Button("Edit transfer function", GUILayout.Width(150.0f)))
                 {

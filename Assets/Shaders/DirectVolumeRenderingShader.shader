@@ -17,6 +17,7 @@
         _SecondaryTFTex("Transfer Function Texture for secondary volume", 2D) = "" {}
         [HideInInspector] _ShadowVolumeTextureSize("Shadow volume dimensions", Vector) = (1, 1, 1)
         [HideInInspector] _TextureSize("Dataset dimensions", Vector) = (1, 1, 1)
+        _IsosurfaceAlpha ("Surface Opacity", Range(0,1)) = 1
 }
     SubShader
     {
@@ -30,6 +31,7 @@
         Pass
         {
             CGPROGRAM
+            uniform float _IsosurfaceAlpha;
             #pragma multi_compile MODE_DVR MODE_MIP MODE_SURF
             #pragma multi_compile __ TF2D_ON
             #pragma multi_compile __ CROSS_SECTION_ON
@@ -509,10 +511,12 @@
                         if (gradMag > _MinGradient)
                         {
                             float3 normal = gradient / gradMag;
-                            col = getTF1DColour(density);
-                            col.rgb = calculateLighting(col.rgb, normal, getLightDirection(-ray.direction), -ray.direction, 0.15);
-                            col.a = 1.0f;
-                            break;
+    col = getTF1DColour(density);
+    col.rgb = calculateLighting(col.rgb, normal, getLightDirection(-ray.direction), -ray.direction, 0.15);
+  col.a = _IsosurfaceAlpha;
+
+
+    break;
                         }
                     }
                 }
