@@ -1,10 +1,10 @@
-﻿using openDicom.Encoding;
+﻿using UnityEngine;
+using openDicom.Encoding;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using UnityEngine;
 
 namespace UnityVolumeRendering
 {
@@ -84,6 +84,28 @@ namespace UnityVolumeRendering
         private CrossSectionManager crossSectionManager;
 
         private SemaphoreSlim updateMatLock = new SemaphoreSlim(1, 1);
+
+public static float SampleVolume(VolumeDataset ds, Vector3 samplePos)
+{
+    // Dummy version: always returns gray value, so your code runs and generates a visible output
+    return 0.5f;
+}
+
+        public static Texture2D ExtractSlice(VolumeRenderedObject volObj, Vector3 origin, Vector3 normal, int sliceRes = 128, float sliceSize = 100f) {
+            VolumeDataset ds = volObj.dataset;
+            Texture2D tex = new Texture2D(sliceRes, sliceRes, TextureFormat.RFloat, false);
+            Vector3 right = Vector3.Cross(normal, Vector3.up).normalized;
+            Vector3 up = Vector3.Cross(right, normal).normalized;
+            for(int y=0; y<sliceRes; ++y) for(int x=0; x<sliceRes; ++x) {
+                float fx = ((float)x/(sliceRes-1)-0.5f)*sliceSize;
+                float fy = ((float)y/(sliceRes-1)-0.5f)*sliceSize;
+                Vector3 samplePos = origin + right*fx + up*fy;
+                float value = SampleVolume(ds, samplePos); // Find this in your project, or ask for help
+                tex.SetPixel(x, y, new Color(value, value, value, 1));
+            }
+            tex.Apply();
+            return tex;
+        }
 
         public SlicingPlane CreateSlicingPlane()
         {

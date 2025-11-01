@@ -43,9 +43,18 @@ namespace UnityVolumeRendering
         }
 
         private void OnGUI()
-        {
-            windowRect = GUI.Window(windowID, windowRect, UpdateWindow, $"Edit volume ({targetObject.dataset.datasetName})");
-        }
+{
+    string windowTitle = "Edit volume";
+    if (targetObject != null && targetObject.dataset != null)
+        windowTitle = $"Edit volume ({targetObject.dataset.datasetName})";
+    else if (targetObject != null)
+        windowTitle = $"Edit volume (No dataset)";
+    else
+        windowTitle = "Edit volume (No object selected)";
+
+    windowRect = GUI.Window(windowID, windowRect, UpdateWindow, windowTitle);
+}
+
 
         private void UpdateWindow(int windowID)
         {
